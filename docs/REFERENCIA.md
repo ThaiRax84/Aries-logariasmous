@@ -1,4 +1,4 @@
-# Referencia técnica de Ariasmos
+# Referencia técnica de Aries
 
 Detalle de funciones para quien administra o desarrolla el sistema. Para instalar y usar, ver la [guía de instalación](GUIA-INSTALACION.md) y la [guía de uso](GUIA-USO.md).
 
@@ -179,5 +179,5 @@ Crea un negocio de demostración con la plantilla `escuela`, los usuarios `opera
 - **Ventana cerrada.** Solo navega a `https://direccion:puerto/`; marcos, ventanas nuevas y protocolos externos hacia otro sitio se bloquean. Sin herramientas de desarrollador, menú contextual, teclas del navegador, barra de estado, guardado de contraseñas, autocompletado, gestos ni objetos del anfitrión. Permisos de la página negados. Descargas siempre con «Guardar como». Si el componente falla, la ventana se recupera o lo dice. Perfil por usuario en `%LOCALAPPDATA%\Ariasmos\` (también `registro.log` y `ventana.txt`). Una sola ventana por usuario de Windows; corre sin elevación (`asInvoker`).
 - **Puente.** Solo en la computadora principal (registro `HKLM\SOFTWARE\Ariasmos\Modo` = `principal`) y solo desde el documento principal de la dirección configurada ya comprobado: `{"tipo":"elegir_carpeta","id":…}` abre la ventana de Windows para elegir carpeta y devuelve solo la ruta; `{"tipo":"dar_permiso","id":…,"ruta":…}` muestra la carpeta, pide confirmación y lanza `herramientas\permiso-carpeta.ps1 -Carpeta` con el control de cuentas de Windows. La herramienta valida la ruta por su cuenta: solo discos locales, sin `..`, comillas, comodines, nombres reservados, enlaces ni uniones, nunca una unidad completa ni carpetas del sistema o del programa. Cualquier otro mensaje se descarta y se registra.
 - **`Ariasmos.exe --verificar`**: carga la primera pantalla comprobando la huella y termina con código 0; 2 archivo de conexión no válido, 3 falta WebView2, 4 sin respuesta del servidor, 5 certificado distinto, 6 no se pudo comprobar la huella de la página, 7 la navegación falló, 8 tiempo agotado. Lo usa la prueba de humo.
-- **Splash** en ventana sin marco de 720 × 450 con la escena, «ARIASMOS» en Cinzel y el texto en Nunito (TTF convertidos de los `woff2` con `fonttools`, licencias OFL junto a ellos).
+- **Splash** en ventana sin marco de 720 × 450 con la escena, «ARIES» en Cinzel y el texto en Nunito (TTF convertidos de los `woff2` con `fonttools`, licencias OFL junto a ellos).
 - **Agente**: agrega `Ariasmos/X.Y.Z principal` o `Ariasmos/X.Y.Z adicional`. Versión y nombre del producto en los metadatos del ejecutable, tomados de `VERSION`.

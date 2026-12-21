@@ -1,6 +1,6 @@
 # Guía de WhatsApp
 
-Desde la versión 0.14.0 el programa no manda mensajes por sí mismo ni depende de Ariasmos Central: prepara el mensaje y la persona que cobra lo envía desde su propio WhatsApp. No hay nada que conectar ni configurar fuera del programa.
+Desde la versión 0.14.0 el programa no manda mensajes por sí mismo ni depende de Aries Central: prepara el mensaje y la persona que cobra lo envía desde su propio WhatsApp. No hay nada que conectar ni configurar fuera del programa.
 
 ## Cómo se manda un mensaje
 
