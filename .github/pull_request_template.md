@@ -19,4 +19,4 @@
 
 - [ ] No incluye secretos ni datos reales (nombres de personas o del negocio, datos bancarios, archivos de una instalación, llaves, contraseñas ni códigos de activación).
 - [ ] No toca `main`.
-- [ ] Espera la autorización de Máximo para unirse. No se hace merge sin ella.
+- [ ] Espera autorización para unirse. No se hace merge sin ella.

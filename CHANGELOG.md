@@ -86,13 +86,13 @@ En `main`, `VERSION` pasó de 0.6.0 a 0.8.0. La 0.7.0 existió en la rama de la 
 - **PR #15** — Fase 5b: interfaz nueva, marca del negocio y existencia baja. El PR dice versión 0.7.0. Interfaz según el diseño, marca del negocio, íconos y aviso de existencia baja.
 - **PR #16** — Fase 7a: topes del banco y actualizaciones firmadas (0.8.0).
 - **PR #17** — Fases 5b y 7a a `main` (versión 0.8.0). Incluye las llaves públicas del dueño para poder activar las actualizaciones.
-- **PR #18** — Merge pull request #15 from ThaiRax84/fase-5b. El texto del PR es el título de la fase 5b.
+- **PR #18** — Se unió el pull request #15 de la rama fase-5b. El texto del PR es el título de la fase 5b.
 
 ## 0.6.0 — 13 nov 2026
 
 - **PR #12** — Fase 6a: carpeta del banco con señales de sospecha e inventario opcional. El PR dice versión 0.6.0.
 - **PR #13** — Fase 5b. El PR no trae texto. En `main`, este merge dejó `VERSION` en 0.6.0.
-- **PR #14** — Merge pull request #12 from ThaiRax84/fase-6a. Llevó a `main` la fase 6a.
+- **PR #14** — Se unió el pull request #12 de la rama fase-6a. Llevó a `main` la fase 6a.
 
 ## 0.5.0 — 13 nov 2026
 
