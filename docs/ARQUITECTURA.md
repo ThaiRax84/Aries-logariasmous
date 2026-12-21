@@ -459,7 +459,7 @@ Pruebas de seguridad previstas antes de cada entrega: matriz completa URL × rol
 - **Todo editable después** por quien tenga el permiso: Supervisión administra conceptos de cobro; Dirección lo demás.
 - **Importación inicial.** Para empezar con un padrón existente, Dirección sube un Excel o CSV. El sistema no exige un formato: propone qué columna es cada dato (nombre, apellidos, agrupación, responsable, teléfono, saldo por concepto), deja corregir la correspondencia, muestra una vista previa con los errores renglón por renglón y no escribe nada hasta confirmar. Al confirmar crea titulares activos con su matrícula, sus contactos, sus vínculos de familia (renglones con el mismo responsable y teléfono se proponen como familia; cada titular recibe su propia matrícula) y su saldo inicial. Detecta duplicados si se repite. Entrega la lista de matrículas asignadas y las fichas de pago para repartir. Todo queda en la bitácora.
 - **Repo sin datos:** `instancia/`, bases, respaldos y documentos internos están en `.gitignore`. Descargar el repo da el motor, las plantillas y el asistente, nada más.
-- **Instalación en Windows:** un **instalador `.exe`** («Ariasmos») que trae todo incluido (no hay que instalar Python).
+- **Instalación en Windows:** un **instalador `.exe`** («Aries») que trae todo incluido (no hay que instalar Python).
   - Programa en `C:\Program Files\Ariasmos`; datos (base, claves, registros, certificados) en `C:\ProgramData\Ariasmos`, con permisos solo para la cuenta del servicio y los administradores.
   - Tres servicios de Windows con arranque automático y reinicio ante fallas: web (escucha solo en el propio equipo), trabajador y TLS (proxy que atiende a la red local por HTTPS).
   - **Certificado del servidor.** Al instalar se genera un certificado único para este servidor, válido 10 años, que solo sirve para su nombre de equipo y para `localhost`. No hay autoridad de certificados: con ese certificado no se puede emitir ninguno más, de modo que quien lo robara solo podría suplantar a este servidor y a ningún otro sitio. Al actualizar se conserva; solo se genera otro si cambia el nombre del equipo o está por vencer, y entonces hay que volver a instalarlo en las demás computadoras. La aplicación avisa 60 días antes del vencimiento y muestra su huella para comprobarla al instalarlo.
@@ -492,7 +492,7 @@ instancia/         (ignorada) claves, base, configuración local
 | 4a | Cortes (diario, mayor, lista de cobranza), destinos, cierre de periodo, respaldo y cifrado de secretos |
 | 4b | Instalador `.exe`, HTTPS en la red local, compilación automática y guías |
 | 5a | Calendario de cortes, piezas por denominación, retiros de caja, QR en recibos, carpeta vigilada del banco (§15) |
-| 5b | Interfaz nueva según `docs/DISENO.md`: marca Ariasmos y marca del negocio configurable, todas las pantallas con el nuevo sistema de diseño, splash y transiciones |
+| 5b | Interfaz nueva según `docs/DISENO.md`: marca Aries y marca del negocio configurable, todas las pantallas con el nuevo sistema de diseño, splash y transiciones |
 | 6a | Carpeta del banco que aplica de inmediato salvo sospecha (§15.5); inventario opcional, venta a titular o sin matrícula, devoluciones y conteo mensual (§16) |
 | 6b | Facturación electrónica opcional con proveedor intercambiable (§17) |
 | 7a | Topes del banco por día y acumulado, configurables por quien concilia y por Dirección (§19); actualizaciones del programa: buscar, avisar y descargar con firma (§20) |
@@ -763,7 +763,7 @@ El servidor no cambia: los tres servicios (web, trabajador, TLS) siguen en la co
 
 ### 21.2 Splash
 
-- Ventana real, sin marco, de 720 × 450, centrada: la escena aprobada, «ARIASMOS», «Iniciando el sistema…» y «ver. X.Y.Z». Se dibuja con los recursos del propio programa (imagen y letras incluidas), sin depender del servidor.
+- Ventana real, sin marco, de 720 × 450, centrada: la escena aprobada, «ARIES», «Iniciando el sistema…» y «ver. X.Y.Z». Se dibuja con los recursos del propio programa (imagen y letras incluidas), sin depender del servidor.
 - Se muestra mientras arranca la ventana principal y hasta que carga la primera pantalla; después se desvanece. Si el servidor no responde, la ventana principal muestra el problema y «Reintentar».
 - Mientras el splash está a la vista no se muestra ninguna otra ventana del programa.
 - El splash que hoy vive dentro de la pantalla de inicio de sesión se elimina.
@@ -923,7 +923,7 @@ Regla de diseño para esta fase y las siguientes: el programa no pide lo que pue
 ### 22.11 Lo que no cambia en esta fase
 
 - El idioma (español), el formato de fechas y de números, y el catálogo de bancos de México. Otro país es una fase aparte.
-- La marca «Ariasmos» del programa.
+- La marca «Aries» del programa.
 
 ## 23. Versión 0.21: configurador y caja más cómodos (fase 9a)
 
@@ -1073,7 +1073,7 @@ Origen: prototipo aprobado por el dueño el 18/11/2026. Se parte de la interfaz 
 ### 26.1 Reglas de interfaz (valen para todo cambio de interfaz)
 
 - Toda interfaz se enseña al dueño antes de implementarla.
-- **Los logotipos se ven como hoy**: el del negocio y el de Ariasmos, tal cual, en su lugar y a su tamaño. No se sustituyen por iniciales ni se rediseñan.
+- **Los logotipos se ven como hoy**: el del negocio y el de Aries, tal cual, en su lugar y a su tamaño. No se sustituyen por iniciales ni se rediseñan.
 - **Textos para gente que no sabe de tecnología**: palabras llanas, preguntas en lugar de etiquetas técnicas, una frase por pantalla que diga qué hacer, sin jerga. Todo texto pasa por el vocabulario (§22).
 - **Mejora progresiva**: cada pantalla funciona sin JavaScript como hoy; el JS propio la enriquece. Sin dependencias, con la CSP estricta (sin estilos ni scripts en línea; los estilos dinámicos se ponen por CSSOM).
 - Respeta `prefers-reduced-motion`. Objetivos de clic de 44 px o más. Todo se alcanza con teclado.
@@ -1136,11 +1136,11 @@ Origen: prototipo aprobado por el dueño el 18/11/2026. Se parte de la interfaz 
 - **Billete o moneda** es un dato de cada denominación (`Denominacion.tipo`), con migración que deja «billete» en lo existente. Va en las seis plantillas, se edita en Configuración › Denominaciones («¿Es billete o moneda?») y el asistente lo pregunta cuando la moneda no es la de la plantilla. Los mosaicos de moneda son redondos y, sin piezas, dicen «billete» o «moneda».
 - **Buscar o ir a** con la caja vacía muestra los tres primeros rezagados; el adeudo solo a quien ve saldos.
 
-## Versión 1.0: licencias y Ariasmos Central (fase 1a)
+## Versión 1.0: licencias y Aries Central (fase 1a)
 
 ### Qué se construye
 
-- **Ariasmos Central**: servidor pequeño y aparte (carpeta `central/`), que da de alta negocios, entrega códigos de activación y emite, renueva y revoca licencias. Solo API y comandos del dueño. Sin pantallas, sin sesiones, sin administrador web.
+- **Aries Central**: servidor pequeño y aparte (carpeta `central/`), que da de alta negocios, entrega códigos de activación y emite, renueva y revoca licencias. Solo API y comandos del dueño. Sin pantallas, sin sesiones, sin administrador web.
 - **En el programa** (app nueva `sistema/licencias/`): identidad de la instalación, verificación de licencia, renovación automática, protección contra retroceso del reloj y candado de solo consulta. **Sin pantallas ni rutas nuevas** (van en la fase 1b).
 - La conexión siempre la inicia el programa. Central nunca llama al negocio.
 - `central/` no entra al instalador (este solo copia `sistema`, `nucleo`, `datos`, `plantillas`).
@@ -1259,7 +1259,7 @@ En `configuracion/trabajador.py`: si `not licencias.servicios.permite_escribir()
 - `python manage.py licencia_activar <código>`: llama a `activar` y dice el resultado en palabras llanas.
 - `python manage.py licencia_estado`: estado, vencimiento y fin de la gracia en palabras llanas.
 
-### Ariasmos Central: carpeta `central/`
+### Aries Central: carpeta `central/`
 
 Proyecto Django aparte. `central/manage.py` mete la raíz del repo en `sys.path` (para `nucleo`) igual que `sistema/manage.py`. `pytest.ini`: `pythonpath = . sistema central`.
 
@@ -1408,7 +1408,7 @@ La barra deja de ser blanca y toma `--barra`, por omisión el color principal de
 
 ## Versión 1.0: mensajes por WhatsApp, fase 14a
 
-El programa del negocio nunca habla con Twilio ni guarda nada de Twilio. Pide a Ariasmos Central que envíe; Central manda por Twilio, recibe el estado y las respuestas, y el programa los recoge preguntando (la conexión la inicia siempre el programa). Sin `CENTRAL_URL`, sin llaves o sin activar, WhatsApp aparece como «todavía no disponible» y nada falla. La ventana de Meta (Embedded Signup) no entra en esta fase: Máximo conecta el número de cada negocio con un comando.
+El programa del negocio nunca habla con Twilio ni guarda nada de Twilio. Pide a Aries Central que envíe; Central manda por Twilio, recibe el estado y las respuestas, y el programa los recoge preguntando (la conexión la inicia siempre el programa). Sin `CENTRAL_URL`, sin llaves o sin activar, WhatsApp aparece como «todavía no disponible» y nada falla. La ventana de Meta (Embedded Signup) no entra en esta fase: Máximo conecta el número de cada negocio con un comando.
 
 - **Petición de servicio.** Tipo `servicio` en `nucleo/licencia.py` (`accion` de 1 a 40 caracteres `[a-z_]` y `datos`, un objeto). La firma la instalación como en `renovacion`. En el programa, `licencias.servicios.pedir(ruta, accion, datos, adjunto=None)` devuelve `(estado, respuesta)`, aplica el acuse, reintenta una vez con la hora de Central tras un 403 y nunca lanza; sin llaves, sin activar o sin `CENTRAL_URL` https devuelve `(0, {})` sin llamar a Central. El adjunto viaja fuera de la carga firmada, ligado por su SHA-256 dentro de `datos`.
 - **Central, app `mensajeria`.** Modelos `Remitente` (token de Twilio cifrado con `clave_secretos`), `Plantilla`, `Mensaje`, `Documento`, `Baja` y `Cuota`. Central no guarda números completos, solo un HMAC y los últimos 4 dígitos, y borra los documentos al vencer (2 horas) o al quedar el mensaje entregado, leído o fallido. Proveedores intercambiables en `mensajeria/proveedores/`: `simulado` (pruebas) y `twilio` (`urllib`, sin dependencias nuevas), elegidos con `proveedor_mensajes`.

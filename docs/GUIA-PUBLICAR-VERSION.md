@@ -1,4 +1,4 @@
-# Guía para publicar una versión de Ariasmos
+# Guía para publicar una versión de Aries
 
 Esta guía es para el dueño del programa. Explica cómo crear las llaves que firman las versiones, cómo publicar una versión nueva para que las instalaciones la vean en su Inicio y qué hacer si se pierde una llave. Todo se hace en **tu computadora**, nunca en la computadora de un negocio ni en la integración continua.
 
@@ -88,7 +88,7 @@ Si una computadora se pierde o un negocio deja de usar el programa, revoca su cl
 6. **Publica en el canal** una publicación nueva con exactamente estos tres archivos: el instalador, `version.json` y `version.json.firma` (y, si cambiaste la llave, también los dos archivos del cambio; ver sección 6). En la web: **Releases → Draft a new release**, etiqueta `v0.9.0`, adjunta los archivos y publica como **Latest** (no como borrador ni *pre-release*: el programa solo lee la última publicación). Con la herramienta de GitHub:
 
    ```
-   gh release create v0.9.0 --repo tu-usuario/ariasmos-versiones --title "Ariasmos 0.9.0" --notes-file cambios.txt .\Ariasmos-0.9.0-instalador.exe .\salida-0.9.0\version.json .\salida-0.9.0\version.json.firma
+   gh release create v0.9.0 --repo tu-usuario/ariasmos-versiones --title "Aries 0.9.0" --notes-file cambios.txt .\Ariasmos-0.9.0-instalador.exe .\salida-0.9.0\version.json .\salida-0.9.0\version.json.firma
    ```
 
 7. **Comprueba** en una instalación: Dirección elige **Buscar ahora** en *Configuración → Actualizaciones del programa*; en unos minutos el Inicio muestra «Hay una versión nueva». Si no aparece, la misma pantalla dice el resultado de la última búsqueda y la bitácora tiene el motivo de un rechazo (`actualizacion_rechazada`).

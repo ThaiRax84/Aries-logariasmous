@@ -1,6 +1,6 @@
-# Ariasmos — contexto para Claude Code
+# Aries — contexto para Claude Code
 
-Ariasmos es un programa de cobro para negocios (escuelas, gimnasios, academias). Corre en la computadora del negocio (Windows) y se conecta a **Central**, un servidor propio que da las licencias. Dueño: Máximo (Ataraxia). Todo en español y en palabras sencillas: Máximo no es ingeniero de software.
+Aries es un programa de cobro para negocios (escuelas, gimnasios, academias). Corre en la computadora del negocio (Windows) y se conecta a **Central**, un servidor propio que da las licencias. Dueño: Máximo (Ataraxia). Todo en español y en palabras sencillas: Máximo no es ingeniero de software.
 
 ## Mapa
 | Carpeta | Qué es |

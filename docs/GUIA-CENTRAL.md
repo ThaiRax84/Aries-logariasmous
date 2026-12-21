@@ -1,6 +1,6 @@
-# Guía de Ariasmos Central
+# Guía de Aries Central
 
-Ariasmos Central es el servidor aparte que da de alta a tus clientes, les entrega un código de activación y les emite la licencia. Todo se hace con comandos, sin pantallas. Los comandos se corren en el servidor donde corra Central, desde la carpeta `central`.
+Aries Central es el servidor aparte que da de alta a tus clientes, les entrega un código de activación y les emite la licencia. Todo se hace con comandos, sin pantallas. Los comandos se corren en el servidor donde corra Central, desde la carpeta `central`.
 
 ## Ponerlo en marcha
 

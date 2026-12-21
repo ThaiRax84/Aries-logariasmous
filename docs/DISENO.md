@@ -1,4 +1,4 @@
-# Ariasmos — diseño de la interfaz (fase 5b)
+# Aries — diseño de la interfaz (fase 5b)
 
 Versión 1 · 13/11/2026. Este documento manda sobre el aspecto del programa. Las pantallas de referencia están en `docs/diseno/referencia/` (maquetas en HTML estático). Los datos de esas pantallas son de ejemplo.
 
@@ -6,22 +6,22 @@ Versión 1 · 13/11/2026. Este documento manda sobre el aspecto del programa. La
 
 1. **Cálida y directa.** Fondo claro cálido, tarjetas blancas de esquinas redondeadas, un solo color fuerte para la acción principal de cada pantalla.
 2. **Una acción principal por pantalla**, grande y con verbo claro («Cobrar», «Confirmar y dar recibo», «Cerrar turno»). Las demás son secundarias.
-3. **Dos marcas conviven.** Ariasmos (medallón del grifo y nombre en Cinzel) siempre a la izquierda de la barra; a su lado, el logo y el nombre del negocio. Los colores de la pantalla son los del negocio si los configuró; si no, los de Ariasmos.
+3. **Dos marcas conviven.** Aries (medallón del grifo y nombre en Cinzel) siempre a la izquierda de la barra; a su lado, el logo y el nombre del negocio. Los colores de la pantalla son los del negocio si los configuró; si no, los de Aries.
 4. **Nada de lo que protege el dinero se suaviza por estética:** el arqueo sigue ciego, los importes no se animan, los avisos de control se ven.
 5. **Sin recursos de internet.** Fuentes, imágenes y estilos se sirven desde el propio programa. La política de contenido sigue siendo `style-src 'self'` y `script-src 'self'`: **ningún estilo ni script en línea**.
 
-## 2. Marca Ariasmos
+## 2. Marca Aries
 
-- **Splash:** escena de vasija griega (`estaticos/marca/escena-vasija.jpg`) sobre negro `#14100D`, grecas terracota arriba y abajo, «ARIASMOS» en Cinzel 700 del ancho de la escena, «Iniciando el sistema…» y «ver. X.Y.Z» en Nunito. Es una **ventana real sin marco de 720 × 450**, centrada en la pantalla, que dibuja `Ariasmos.exe` con sus propios recursos (imagen y letras incluidas) mientras arranca la ventana principal; se desvanece cuando carga la primera pantalla. Ninguna página del servidor lleva splash. Referencia: `referencia/splash.html`.
+- **Splash:** escena de vasija griega (`estaticos/marca/escena-vasija.jpg`) sobre negro `#14100D`, grecas terracota arriba y abajo, «ARIES» en Cinzel 700 del ancho de la escena, «Iniciando el sistema…» y «ver. X.Y.Z» en Nunito. Es una **ventana real sin marco de 720 × 450**, centrada en la pantalla, que dibuja `Ariasmos.exe` con sus propios recursos (imagen y letras incluidas) mientras arranca la ventana principal; se desvanece cuando carga la primera pantalla. Ninguna página del servidor lleva splash. Referencia: `referencia/splash.html`.
 - **Ícono del menú:** medallón negro con el grifo (`grifo-medallon.jpg`), circular, con aro terracota de 2 px, 46 px.
 - **Logo del programa** (ícono del instalador, del acceso directo y favicon): medallón negro con el jinete (`jinete-medallon.png`, `favicon.png`, `instalacion/ariasmos.ico`).
-- **Nombre:** «ARIASMOS» en Cinzel 700 con espaciado amplio. En el pie del recibo, «Hecho con ARIASMOS» con el nombre en Metamorphous.
+- **Nombre:** «ARIES» en Cinzel 700 con espaciado amplio. En el pie del recibo, «Hecho con ARIES» con el nombre en Metamorphous.
 
 ## 3. Colores
 
 Todos los colores son variables CSS. Hay dos juegos; la estructura es la misma.
 
-| Variable | Ariasmos (por omisión) | Ejemplo de negocio |
+| Variable | Aries (por omisión) | Ejemplo de negocio |
 |---|---|---|
 | `--fondo` | `#F6EDE3` | `#FFF8F1` |
 | `--tinta` (texto) | `#1F1813` | `#1F1A4E` |
@@ -38,16 +38,16 @@ Todos los colores son variables CSS. Hay dos juegos; la estructura es la misma.
 **Marca del negocio (configurable por Dirección):** logo, dos colores (principal y acento) y, si se quiere, un tercero para la barra superior.
 
 - Los colores se guardan solo como `#RRGGBB` validado con expresión exacta; cualquier otra cosa se rechaza. Nunca se escriben en una hoja de estilos sin validar.
-- De esos dos colores se derivan `--primario`, `--acento`, `--franja`, `--tinte` (acento al 15 % sobre blanco), `--borde` y `--fondo` (acento al 6 % sobre blanco). `--tinta` es el principal si su contraste con blanco es de 7:1 o más; si no, la tinta de Ariasmos.
+- De esos dos colores se derivan `--primario`, `--acento`, `--franja`, `--tinte` (acento al 15 % sobre blanco), `--borde` y `--fondo` (acento al 6 % sobre blanco). `--tinta` es el principal si su contraste con blanco es de 7:1 o más; si no, la tinta de Aries.
 - Si el texto blanco sobre el color principal no alcanza contraste 4.5:1, los botones principales usan la tinta como fondo. El cálculo de contraste va en un módulo propio con pruebas.
-- **Color de la barra superior:** por omisión es el color principal («El color principal de mi marca»); «Otro color» guarda `color_barra` (`#RRGGBB` validado igual que los otros, vacío = el principal). `/marca.css` publica siempre `--barra` y `--barra-texto`, también sin marca (con el `#9E431C` de Ariasmos). El texto es blanco si su contraste con la barra es de 4.5:1 o más; si no, `#1F1813`.
+- **Color de la barra superior:** por omisión es el color principal («El color principal de mi marca»); «Otro color» guarda `color_barra` (`#RRGGBB` validado igual que los otros, vacío = el principal). `/marca.css` publica siempre `--barra` y `--barra-texto`, también sin marca (con el `#9E431C` de Aries). El texto es blanco si su contraste con la barra es de 4.5:1 o más; si no, `#1F1813`.
 - La hoja con las variables del negocio se sirve como archivo CSS desde una vista (`/marca.css`), con caché que se invalida al cambiar la marca. No hay estilos en línea.
 - **Logo:** solo JPEG o PNG, hasta 1 MB; pasa por el mismo módulo seguro de imágenes de los comprobantes (tipo por contenido, se reconstruye solo con píxeles); se guarda fuera de lo servido directamente y se entrega por una vista con `nosniff`. Sin logo, se muestra solo el nombre del negocio.
 - Las plantillas de negocio no llevan logo ni colores.
 
 ## 4. Letra
 
-- **Nunito** (400, 600, 700, 800) para todo el programa. **Cinzel** (500, 700) solo para la marca Ariasmos. **Metamorphous** solo para «ARIASMOS» en el pie del recibo.
+- **Nunito** (400, 600, 700, 800) para todo el programa. **Cinzel** (500, 700) solo para la marca Aries. **Metamorphous** solo para «ARIES» en el pie del recibo.
 - Archivos en `estaticos/fuentes/` con su licencia; se declaran con `@font-face` y `font-display: swap`.
 - Tamaños: título de pantalla 34 px/800; título de tarjeta 19 px/800; texto 15–16 px; ayuda y etiquetas 13 px/700; importes grandes 28–40 px/800. Los importes llevan siempre el símbolo y la moneda.
 - Ninguna otra familia. Si una fuente no carga, la de reserva es `system-ui, sans-serif`.
@@ -55,7 +55,7 @@ Todos los colores son variables CSS. Hay dos juegos; la estructura es la misma.
 ## 5. Estructura
 
 - **Franja** de 6 px del color `--franja` arriba de todo.
-- **Barra superior** de un solo color (`--barra`), fija; la franja de 6 px no cambia. Oscura (texto blanco) o clara (clase `clara`, texto `#1F1813`) según el contraste. Menú en el texto al 84 %, entrada activa en pastilla invertida, controles (flechas, «Buscar o ir a…», campana) con fondo y borde translúcidos del color del texto, medallón con anillo `--acento` (blanco si la barra es clara). El logo del negocio va sobre una placa blanca de esquinas de 12 px, relleno de 4 px y sombra suave, sin cambiar de tamaño. Contiene: flechas **Atrás** y **Adelante** · marca Ariasmos · separador · logo y nombre del negocio · menú · a la derecha, el contexto de la sesión (rol, caja y turno, o el nombre) con «Contraseña» y «Salir».
+- **Barra superior** de un solo color (`--barra`), fija; la franja de 6 px no cambia. Oscura (texto blanco) o clara (clase `clara`, texto `#1F1813`) según el contraste. Menú en el texto al 84 %, entrada activa en pastilla invertida, controles (flechas, «Buscar o ir a…», campana) con fondo y borde translúcidos del color del texto, medallón con anillo `--acento` (blanco si la barra es clara). El logo del negocio va sobre una placa blanca de esquinas de 12 px, relleno de 4 px y sombra suave, sin cambiar de tamaño. Contiene: flechas **Atrás** y **Adelante** · marca Aries · separador · logo y nombre del negocio · menú · a la derecha, el contexto de la sesión (rol, caja y turno, o el nombre) con «Contraseña» y «Salir».
 - **Atrás y adelante:** dos botones redondos de 44 px (pastilla, borde 2 px `--borde`, fondo blanco, flecha dibujada con CSS en `--tinta`); al pasar el cursor, borde y flecha `--primario` sobre `--tinte`; al enfocar, el anillo de 3 px `--acento`; **apagados** (35 % de opacidad, sin cursor de mano) cuando no hay a dónde ir. También Alt + ← / → y los botones laterales del ratón. Viven en la página, igual en todas las pantallas.
 - **Menú:** pastillas; la activa con fondo `--primario` y texto blanco. A lo más siete entradas visibles según permisos, en este orden de prioridad: Inicio, Cobrar, Padrón (con el vocabulario del negocio), Inventario (si está encendido), Mi caja, Banco, Efectivo, Solicitudes, Cortes. Lo demás (Familias, Conceptos, Delegaciones, Equipos, Usuarios, Roles, Políticas, Configuración, Respaldos, Auditoría) va en un menú **«Más»** desplegable, accesible con teclado. Ninguna entrada actual desaparece: solo se reordena.
 - **Contenido:** ancho máximo de 1120 px centrado, relleno de 32 px, separación de 24 px entre bloques.
@@ -92,16 +92,16 @@ Todos los colores son variables CSS. Hay dos juegos; la estructura es la misma.
 
 En `docs/diseno/referencia/`:
 
-- `ariasmos/` — todas las pantallas con los colores de Ariasmos: inicio de recepción, cobrar, cobrar con billetes, recibo, corte (conteo, no coincide, resultado), retiro de caja, inventario (vender, conteo), padrón, ficha, solicitudes, inicio de coordinación, inicio de dirección.
+- `ariasmos/` — todas las pantallas con los colores de Aries: inicio de recepción, cobrar, cobrar con billetes, recibo, corte (conteo, no coincide, resultado), retiro de caja, inventario (vender, conteo), padrón, ficha, solicitudes, inicio de coordinación, inicio de dirección.
 - `negocio-ejemplo/` — las mismas ideas con una marca de negocio de ejemplo (inicio, cobrar, recibo, padrón).
-- `instalacion/` — los ocho pasos del asistente. El asistente usa siempre los colores de Ariasmos, porque todavía no hay negocio.
+- `instalacion/` — los ocho pasos del asistente. El asistente usa siempre los colores de Aries, porque todavía no hay negocio.
 - `splash.html` — splash (lo dibuja `Ariasmos.exe`); `prototipo-transiciones.html` — prototipo navegable con las transiciones.
 
 Las referencias usan estilos en línea porque son maquetas; el programa usa clases en `estaticos/css/`. Las pantallas que no tienen referencia (configuración, banco, cortes, usuarios, auditoría y demás) se arman con los mismos componentes y la misma estructura.
 
 Reglas que las referencias no deben contradecir:
 
-- **Recibo:** lleva el logo y el nombre del negocio; Ariasmos solo en la línea del pie. QR y código de verificación juntos. La versión impresa y el PDF siguen el mismo diseño.
+- **Recibo:** lleva el logo y el nombre del negocio; Aries solo en la línea del pie. QR y código de verificación juntos. La versión impresa y el PDF siguen el mismo diseño.
 - **Corte:** el conteo no muestra lo esperado; «no coincide» no dice cuánto ni hacia dónde; el resultado aparece hasta que el turno está cerrado.
 - **Retiro de caja:** no muestra el efectivo que hay en la caja.
 - **Cobro con billetes:** el recuadro «Entrega exactamente estas piezas» y el enlace para capturar otras.
